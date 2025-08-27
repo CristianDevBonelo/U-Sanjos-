@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Infografía · Tipos de Redes Informáticas (Canvas)</title>
+    <link rel="icon" href="https://www.favicon.cc/favicon.ico" type="image/x-icon">
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --bg: #e0e5ec;
+        --panel: #e0e5ec;
+        --text: #31344b;
+        --muted: #6d7589;
+        --border: rgba(255, 255, 255, 0.5);
+        --ring: rgba(163, 177, 198, 0.3);
+        --shadow-light: rgba(255, 255, 255, 0.5);
+        --shadow-dark: rgba(163, 177, 198, 0.5);
+        --chip: #0ea5e9;
+        --transition: all 0.3s ease;
+        --pan: #4da6ff;
+        --lan: #36c07d;
+        --wlan: #ffd93d;
+        --man: #ff914d;
+        --wan: #ff4c4c;
+        --san: #9b59b6;
+        --vpn: #2c3e50;
+        --card-bg: #e0e5ec;
+        --card-shadow-1: rgba(255, 255, 255, 0.5);
+        --card-shadow-2: rgba(163, 177, 198, 0.5);
+      }
+      .dark {
+        --bg: #1e2028;
+        --panel: #24272f;
+        --text: #e5e7eb;
+        --muted: #94a3b8;
+        --border: rgba(0, 0, 0, 0.2);
+        --ring: rgba(0, 0, 0, 0.2);
+        --shadow-light: rgba(255, 255, 255, 0.05);
+        --shadow-dark: rgba(0, 0, 0, 0.5);
+        --chip: #38bdf8;
+        --card-bg: #24272f;
+        --card-shadow-1: rgba(255, 255, 255, 0.05);
+        --card-shadow-2: rgba(0, 0, 0, 0.5);
+      }
+      * {
+        box-sizing: border-box;
+        transition: var(--transition);
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        transition: background-color 0.5s ease;
+      }
+      /* Navbar */
+      .navbar {
+        background: var(--card-bg);
+        box-shadow: 0 4px 12px var(--shadow-dark);
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid var(--border);
+      }
+      .navbar-name {
+        font-weight: 700;
+        font-size: 11px;
+        color: var(--text);
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .navbar-clock {
+        font-weight: 600;
+        font-size: 16px;
+        color: var(--muted);
+        background: color-mix(in oklab, var(--panel) 90%, transparent 10%);
+        padding: 6px 12px;
+        border-radius: 50px;
+        box-shadow: inset 2px 2px 4px var(--shadow-dark),
+          inset -2px -2px 4px var(--shadow-light);
+      }
+      .neomorph {
+        background: var(--card-bg);
+        box-shadow: 6px 6px 12px var(--shadow-dark),
+          -6px -6px 12px var(--shadow-light);
+        border-radius: 16px;
+        border: 1px solid var(--border);
+      }
+      .neomorph-inset {
+        background: var(--card-bg);
+        box-shadow: inset 3px 3px 6px var(--shadow-dark),
+          inset -3px -3px 6px var(--shadow-light);
+        border-radius: 16px;
+        border: 1px solid var(--border);
+      }
+      .neomorph-btn {
+        background: var(--card-bg);
+        box-shadow: 4px 4px 8px var(--shadow-dark),
+          -4px -4px 8px var(--shadow-light);
+        border-radius: 50px;
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .neomorph-btn:hover {
+        box-shadow: 2px 2px 4px var(--shadow-dark),
+          -2px -2px 4px var(--shadow-light);
+        transform: translateY(2px);
+      }
+      .neomorph-btn:active {
+        box-shadow: inset 3px 3px 6px var(--shadow-dark),
+          inset -3px -3px 6px var(--shadow-light);
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 0 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        flex: 1;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding: 16px 0;
+      }
+      .title {
+        display: grid;
+        gap: 8px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 40px);
+        letter-spacing: 0.2px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--text), var(--muted));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .subtitle {
+        color: var(--muted);
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .controls {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .btn {
+        padding: 12px 20px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text);
+      }
+      .card {
+        border-radius: 20px;
+        padding: 20px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+      }
+      .canvas-panel {
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .canvas-panel::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--pan),
+          var(--lan),
+          var(--wlan),
+          var(--man),
+          var(--wan),
+          var(--san),
+          var(--vpn)
+        );
+        border-radius: 20px 20px 0 0;
+      }
+      .legend {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px 16px;
+        padding: 16px 0 8px;
+        width: 100%;
+      }
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+        padding: 8px 12px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+      .legend-item:hover {
+        background: color-mix(in oklab, var(--panel) 90%, transparent 10%);
+        transform: translateX(4px);
+      }
+      .chip {
+        width: 18px;
+        height: 18px;
+        border-radius: 6px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: var(--transition);
+      }
+      .legend-item:hover .chip {
+        transform: scale(1.2);
+      }
+      .grid {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .table-wrap {
+        padding: 16px;
+        overflow: auto;
+        width: 100%;
+      }
+      table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+      th,
+      td {
+        padding: 14px 16px;
+        text-align: left;
+        font-size: 14px;
+        vertical-align: top;
+      }
+      thead th {
+        position: sticky;
+        top: 0;
+        background: color-mix(in oklab, var(--panel) 95%, var(--bg) 5%);
+        z-index: 2;
+        backdrop-filter: blur(10px);
+        font-weight: 700;
+        color: var(--text);
+        border-bottom: 2px solid var(--border);
+      }
+      tbody tr {
+        transition: var(--transition);
+        border-radius: 8px;
+      }
+      tbody tr:hover {
+        background: color-mix(in oklab, var(--panel) 85%, var(--bg) 15%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      }
+      tbody td {
+        border-bottom: 1px solid var(--border);
+        transition: var(--transition);
+      }
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+      .note {
+        font-size: 13px;
+        color: var(--muted);
+        padding: 16px 8px 8px;
+        font-style: italic;
+        text-align: center;
+        width: 100%;
+      }
+      .tooltip {
+        position: fixed;
+        pointer-events: none;
+        transform: translate(-50%, calc(-100% - 14px));
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid var(--border);
+        padding: 16px;
+        border-radius: 16px;
+        min-width: 260px;
+        max-width: 380px;
+        box-shadow: 0 10px 40px -12px var(--ring);
+        display: none;
+        z-index: 100;
+        font-size: 14px;
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .tooltip.show {
+        opacity: 1;
+      }
+      .tooltip h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .tooltip p {
+        margin: 6px 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .tooltip .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 50px;
+        border: 1px solid var(--border);
+        font-size: 12px;
+        margin-right: 8px;
+        margin-bottom: 4px;
+        background: color-mix(in oklab, var(--panel) 90%, transparent 10%);
+      }
+      .tooltip .badge i {
+        margin-right: 4px;
+      }
+      footer {
+        color: var(--muted);
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 20px;
+        margin-top: 30px;
+        border-top: 1px solid var(--border);
+      }
+      .theme-toggle {
+        position: relative;
+        width: 60px;
+        height: 30px;
+        border-radius: 50px;
+        display: flex;
+        align-items: center;
+        padding: 0 5px;
+        cursor: pointer;
+        transition: var(--transition);
+        background: var(--card-bg);
+        box-shadow: inset 3px 3px 6px var(--shadow-dark),
+          inset -3px -3px 6px var(--shadow-light);
+      }
+      .theme-toggle-handle {
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--text);
+        transition: var(--transition);
+        left: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .dark .theme-toggle-handle {
+        left: calc(100% - 26px);
+      }
+      .theme-toggle-handle i {
+        font-size: 12px;
+        color: var(--bg);
+      }
+      .social-links {
+        display: flex;
+        gap: 12px;
+      }
+      .social-links a {
+        color: var(--muted);
+        font-size: 18px;
+        transition: var(--transition);
+      }
+      .social-links a:hover {
+        color: var(--text);
+        transform: translateY(-2px);
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animated {
+        animation: fadeIn 0.5s ease forwards;
+      }
+
+      
+      @media (max-width: 768px) {
+        .wrap {
+          padding: 0 16px;
+          gap: 16px;
+        }
+        
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+        
+        .controls {
+          width: 100%;
+          justify-content: flex-start;
+        }
+        
+        .canvas-panel {
+          padding: 16px 12px;
+        }
+        
+        .legend {
+          grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+          gap: 8px;
+        }
+        
+        .legend-item {
+          font-size: 12px;
+          padding: 6px 8px;
+        }
+        
+        .note {
+          font-size: 12px;
+          padding: 12px 4px 4px;
+        }
+        
+        .table-wrap {
+          padding: 12px;
+          overflow-x: auto;
+        }
+        
+        table {
+          min-width: 600px;
+        }
+        
+        th, td {
+          padding: 10px 12px;
+          font-size: 13px;
+        }
+        
+        footer {
+          flex-direction: column;
+          text-align: center;
+          gap: 16px;
+          padding: 16px;
+        }
+        
+        .navbar {
+          padding: 10px 16px;
+          flex-direction: column;
+          gap: 8px;
+          text-align: center;
+        }
+        
+        .navbar-name {
+          font-size: 12px;
+        }
+        
+        .btn {
+          padding: 10px 16px;
+          font-size: 13px;
+        }
+      }
+      
+      @media (max-width: 480px) {
+        .wrap {
+          padding: 0 12px;
+          gap: 12px;
+        }
+        
+        h1 {
+          font-size: 24px;
+        }
+        
+        .subtitle {
+          font-size: 14px;
+        }
+        
+        .legend {
+          grid-template-columns: 1fr;
+        }
+        
+        .controls {
+          flex-wrap: wrap;
+        }
+        
+        .btn {
+          flex: 1;
+          min-width: 120px;
+          justify-content: center;
+        }
+        
+        .card {
+          padding: 16px;
+        }
+        
+        .theme-toggle {
+          width: 50px;
+          height: 26px;
+        }
+        
+        .theme-toggle-handle {
+          width: 20px;
+          height: 20px;
+        }
+        
+        .social-links {
+          justify-content: center;
+          width: 100%;
+        }
+      }
+      
+      @media (max-width: 768px) {
+        #chart {
+          max-width: 100%;
+          height: auto !important;
+        }
+      }
+      
+      @media (max-height: 500px) and (orientation: landscape) {
+        .navbar {
+          position: static;
+        }
+        
+        .wrap {
+          margin: 12px auto;
+        }
+        
+        .canvas-panel {
+          padding: 12px;
+        }
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--panel);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--muted);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-name"><a class="navbar-name" href="https://cristiandevbonelo.github.io/porfoliocristian/">Cristian Jesus Bonelo Rios</a></div>
+      <div class="navbar-clock" id="realTimeClock"></div>
+    </nav>
+
+    <div class="wrap" id="app">
+      <header>
+        <div class="title">
+          <h1>Tipos de Redes Informáticas</h1>
+          <div class="subtitle">
+            Comparación visual de alcance, velocidades y aplicaciones ·
+            Infografía interactiva
+          </div>
+        </div>
+        <div class="controls">
+          <div class="neomorph-btn theme-toggle" id="themeToggle">
+            <div class="theme-toggle-handle">
+              <i class="fas fa-moon"></i>
+            </div>
+          </div>
+          <button class="neomorph-btn btn" id="exportPNG" title="Exportar PNG">
+            <i class="fas fa-download"></i> Exportar
+          </button>
+          <button class="neomorph-btn btn" id="infoBtn" title="Acerca de">
+            <i class="fas fa-info-circle"></i> Info
+          </button>
+        </div>
+      </header>
+
+      <section class="grid">
+        <div class="card neomorph canvas-panel">
+          <canvas id="chart" aria-label="Infografía de redes"></canvas>
+          <div class="legend" id="legend"></div>
+          <div class="note">
+            Haz clic o pasa el cursor sobre los anillos para ver detalles. Los
+            radios son relativos (no escala exacta). VPN se muestra como
+            sobrecapa de seguridad transversal.
+          </div>
+        </div>
+
+        <div class="card neomorph table-wrap">
+          <table id="dataTable">
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Alcance</th>
+                <th>Velocidad</th>
+                <th>Tecnologías</th>
+                <th>Ejemplos de uso</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="neomorph">
+        <div>Administración de Redes, Trabajo realizado para U San José @CristianDevBonelo </div>
+        <div class="social-links">
+          <a href="https://github.com/CristianDevBonelo"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/cristiandevbonelo/"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <div id="today"></div>
+      </footer>
+    </div>
+
+    <div class="tooltip neomorph" id="tooltip"></div>
+
+    <script>
+      const DATA = [
+        {
+          key: "pan",
+          name: "PAN",
+          color: getCSS("--pan"),
+          radius: 40,
+          icon: "fa-bluetooth",
+          alcance: "Hasta ~10 m",
+          velocidad: "1–100 Mbps",
+          tecnologias: "Bluetooth, Infrarrojo, USB",
+          ejemplos: "Auriculares, smartwatch, mouse, impresoras",
+          ventajas: "Bajo consumo, simple y portátil",
+          limitaciones: "Alcance limitado, interferencias, seguridad",
+        },
+        {
+          key: "lan",
+          name: "LAN",
+          color: getCSS("--lan"),
+          radius: 70,
+          icon: "fa-ethernet",
+          alcance: "100 m – 1 km",
+          velocidad: "100 Mbps – 10 Gbps",
+          tecnologias: "Ethernet (RJ-45), Wi‑Fi",
+          ejemplos: "Oficinas, escuelas, hogares",
+          ventajas: "Alta velocidad, bajo costo, control",
+          limitaciones: "Cobertura limitada al sitio",
+        },
+        {
+          key: "wlan",
+          name: "WLAN",
+          color: getCSS("--wlan"),
+          radius: 100,
+          icon: "fa-wifi",
+          alcance: "30 – 300 m",
+          velocidad: "100 Mbps – 1 Gbps",
+          tecnologias: "Wi‑Fi 802.11 a/b/g/n/ac/ax",
+          ejemplos: "Hotspots, campus, hogares",
+          ventajas: "Movilidad y flexibilidad",
+          limitaciones: "Interferencias, seguridad, variabilidad",
+        },
+        {
+          key: "man",
+          name: "MAN",
+          color: getCSS("--man"),
+          radius: 130,
+          icon: "fa-city",
+          alcance: "5 – 50 km",
+          velocidad: "10 Mbps – 1 Gbps",
+          tecnologias: "Fibra, Ethernet extendido, WiMAX",
+          ejemplos: "Red municipal, campus, TV por cable",
+          ventajas: "Conecta múltiples LAN en la ciudad",
+          limitaciones: "Coste y complejidad de operación",
+        },
+        {
+          key: "wan",
+          name: "WAN",
+          color: getCSS("--wan"),
+          radius: 160,
+          icon: "fa-globe",
+          alcance: "Cobertura global",
+          velocidad: "1 Mbps – 400 Gbps (troncales)",
+          tecnologias: "Fibra óptica, MPLS, satélite, 5G",
+          ejemplos: "Internet, redes multinacionales",
+          ventajas: "Conectividad global y alcance",
+          limitaciones: "Latencia, costes, seguridad",
+        },
+        {
+          key: "san",
+          name: "SAN",
+          color: getCSS("--san"),
+          radius: 190,
+          icon: "fa-database",
+          alcance: "Centro de datos (hasta ~10 km)",
+          velocidad: "1 – 128 Gbps",
+          tecnologias: "Fibre Channel, iSCSI, InfiniBand",
+          ejemplos: "Almacenamiento de servidores, backups",
+          ventajas: "Alto rendimiento E/S, escalable",
+          limitaciones: "Costosa y especializada",
+        },
+        {
+          key: "vpn",
+          name: "VPN",
+          color: getCSS("--vpn"),
+          radius: 0,
+          overlay: true,
+          icon: "fa-shield-alt",
+          alcance: "Depende de Internet",
+          velocidad: "10 Mbps – 1 Gbps (según ISP)",
+          tecnologias: "IPSec, SSL/TLS, OpenVPN, WireGuard",
+          ejemplos: "Trabajo remoto, acceso seguro",
+          ventajas: "Cifrado y privacidad",
+          limitaciones: "Depende de la red subyacente, latencia",
+        },
+      ];
+
+      // ====== Helpers de estilo/fecha ======
+      function getCSS(varName) {
+        return getComputedStyle(document.documentElement)
+          .getPropertyValue(varName)
+          .trim();
+      }
+
+      function todayStr() {
+        const d = new Date();
+        return d.toLocaleDateString("es-CO", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+      }
+
+      function updateClock() {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString("es-CO", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        });
+        const dateStr = now.toLocaleDateString("es-CO", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+        });
+        document.getElementById(
+          "realTimeClock"
+        ).textContent = `${timeStr} · ${dateStr}`;
+      }
+
+      setInterval(updateClock, 1000);
+      updateClock();
+
+      const canvas = document.getElementById("chart");
+      const ctx = canvas.getContext("2d");
+      const tooltip = document.getElementById("tooltip");
+      let DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      let W = 0,
+        H = 0,
+        CX = 0,
+        CY = 0;
+      const BAND = 15; 
+
+      function resize() {
+        const parent = canvas.parentElement;
+        const pad = 16 * 2; 
+        
+        if (window.innerWidth <= 768) {
+          W = Math.min(parent.clientWidth - 8, 600);
+          H = Math.min(320, Math.max(260, Math.round(W * 0.65)));
+        } else {
+          W = Math.min(parent.clientWidth - 8, 720);
+          H = Math.min(420, Math.max(320, Math.round(W * 0.6)));
+        }
+        
+        canvas.style.width = W + "px";
+        canvas.style.height = H + "px";
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        CX = W / 2;
+        CY = H / 2 + 10;
+        draw();
+      }
+
+      window.addEventListener("resize", resize);
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        const grad = ctx.createRadialGradient(
+          CX,
+          CY,
+          10,
+          CX,
+          CY,
+          Math.max(W, H)
+        );
+        grad.addColorStop(0, "rgba(14, 165, 233, 0.08)");
+        grad.addColorStop(1, "rgba(14, 165, 233, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.strokeStyle = "rgba(148, 163, 184, .2)";
+        ctx.setLineDash([4, 6]);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(16, CY);
+        ctx.lineTo(W - 16, CY);
+        ctx.moveTo(CX, 16);
+        ctx.lineTo(CX, H - 16);
+        ctx.stroke();
+        ctx.restore();
+
+        let ringIndex = 0;
+        for (const d of DATA) {
+          if (d.overlay) continue; 
+          const r = d.radius;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(CX, CY, r, 0, Math.PI * 2);
+          ctx.lineWidth = BAND + 2;
+          ctx.strokeStyle = "rgba(0, 0, 0, 0.1)";
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.beginPath();
+          ctx.arc(CX, CY, r, 0, Math.PI * 2);
+          ctx.lineWidth = BAND;
+          ctx.strokeStyle = hexToRGBA(d.color, 0.9);
+          ctx.stroke();
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(CX, CY, r, Math.PI * 0.2, Math.PI * 0.8);
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = hexToRGBA(d.color, 1.2);
+          ctx.stroke();
+          ctx.restore();
+
+          const angle = Math.PI * 1.25 - ringIndex * 0.15; 
+          const tx = CX + Math.cos(angle) * (r + BAND / 2 + 14);
+          const ty = CY + Math.sin(angle) * (r + BAND / 2 + 14);
+          
+          if (window.innerWidth <= 480) {
+            drawLabel(tx, ty, d.name, d.color, true);
+          } else {
+            drawLabel(tx, ty, d.name, d.color, false);
+          }
+          ringIndex++;
+        }
+
+        const vpn = DATA.find((x) => x.overlay);
+        if (vpn) {
+          const maxR =
+            Math.max(...DATA.filter((x) => !x.overlay).map((x) => x.radius)) +
+            18;
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([10, 8]);
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = vpn.color;
+          ctx.arc(CX, CY, maxR, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+          
+          if (window.innerWidth <= 480) {
+            drawLabel(
+              CX + maxR + 10,
+              CY - 8,
+              "VPN",
+              vpn.color,
+              true
+            );
+          } else {
+            drawLabel(
+              CX + maxR + 16,
+              CY - 8,
+              "VPN (capa de seguridad)",
+              vpn.color,
+              false
+            );
+          }
+        }
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(CX, CY, 32, 0, Math.PI * 2); 
+        const centerGrad = ctx.createRadialGradient(CX, CY, 0, CX, CY, 32);
+        centerGrad.addColorStop(0, "rgba(255, 255, 255, 0.6)");
+        centerGrad.addColorStop(1, "rgba(200, 210, 230, 0.4)");
+        ctx.fillStyle = centerGrad;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.5)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+
+        drawGlyph(CX, CY);
+      }
+
+      function drawLabel(x, y, text, color, isMobile) {
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(x - 1, y - 1, 2, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
+        ctx.fill();
+        ctx.fillStyle = getCSS("--text");
+        
+        if (isMobile) {
+          ctx.font = '600 12px "Segoe UI", system-ui, sans-serif';
+        } else {
+          ctx.font = '600 14px "Segoe UI", system-ui, sans-serif';
+        }
+        
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, x + 12, y);
+        ctx.restore();
+      }
+
+      function drawGlyph(x, y) {
+        ctx.save();
+        ctx.strokeStyle = getCSS("--text");
+        ctx.lineWidth = 1.5;
+        ctx.lineCap = "round";
+
+        for (let i = 0; i < 6; i++) {
+          const a = (i * Math.PI) / 3;
+          const r = 22; 
+          const px = x + Math.cos(a) * r;
+          const py = y + Math.sin(a) * r;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(px, py);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(px, py, 3, 0, Math.PI * 2);
+          ctx.fillStyle = getCSS("--panel");
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(x, y, 6, 0, Math.PI * 2);
+        ctx.fillStyle = getCSS("--panel");
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(x - 2, y - 2, 2, 0, Math.PI * 2); 
+        ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function hexToRGBA(hex, alpha = 1) {
+        const h = hex.replace("#", "");
+        const bigint = parseInt(h, 16);
+        const r = (bigint >> 16) & 255;
+        const g = (bigint >> 8) & 255;
+        const b = bigint & 255;
+        return `rgba(${r},${g},${b},${alpha})`;
+      }
+
+      let activeNetwork = null;
+
+      canvas.addEventListener("mousemove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const dx = x - CX;
+        const dy = y - CY;
+        const dist = Math.hypot(dx, dy);
+
+        let hit = null;
+        for (const d of DATA) {
+          if (d.overlay) {
+            const maxR =
+              Math.max(...DATA.filter((x) => !x.overlay).map((x) => x.radius)) +
+              18;
+            if (Math.abs(dist - maxR) <= 10) {
+              hit = d;
+              break;
+            }
+          } else {
+            if (Math.abs(dist - d.radius) <= BAND / 2) {
+              hit = d;
+              break;
+            }
+          }
+        }
+
+        if (hit) {
+          canvas.style.cursor = "pointer";
+          showTooltip(e, hit);
+        } else {
+          canvas.style.cursor = "default";
+          hideTooltip();
+        }
+      });
+
+      canvas.addEventListener("click", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const dx = x - CX;
+        const dy = y - CY;
+        const dist = Math.hypot(dx, dy);
+
+        for (const d of DATA) {
+          if (d.overlay) {
+            const maxR =
+              Math.max(...DATA.filter((x) => !x.overlay).map((x) => x.radius)) +
+              18;
+            if (Math.abs(dist - maxR) <= 10) {
+              setActiveNetwork(d);
+              return;
+            }
+          } else {
+            if (Math.abs(dist - d.radius) <= BAND / 2) {
+              setActiveNetwork(d);
+              return;
+            }
+          }
+        }
+
+        setActiveNetwork(null);
+      });
+
+      canvas.addEventListener("mouseleave", () => {
+        hideTooltip();
+        canvas.style.cursor = "default";
+      });
+
+      function showTooltip(e, data) {
+        tooltip.style.display = "block";
+        
+        const tooltipWidth = 260;
+        const tooltipHeight = 200;
+        let left = e.clientX;
+        let top = e.clientY;
+        
+        if (left + tooltipWidth > window.innerWidth) {
+          left = window.innerWidth - tooltipWidth - 10;
+        }
+        
+        if (top - tooltipHeight < 0) {
+          top = tooltipHeight + 10;
+        }
+        
+        tooltip.style.left = left + "px";
+        tooltip.style.top = top + "px";
+        
+        tooltip.innerHTML = `
+                <h3 style="color:${data.color}"><i class="${
+          data.icon || "fa-network-wired"
+        }"></i> ${data.name}</h3>
+                <p><span class="badge"><i class="fas fa-ruler"></i> ${
+                  data.alcance
+                }</span> <span class="badge"><i class="fas fa-tachometer-alt"></i> ${
+          data.velocidad
+        }</span></p>
+                <p><strong>Tecnologías:</strong> ${data.tecnologias}</p>
+                <p><strong>Ejemplos:</strong> ${data.ejemplos}</p>
+                <p><strong>Ventajas:</strong> ${data.ventajas}</p>
+                <p><strong>Limitaciones:</strong> ${data.limitaciones}</p>
+            `;
+        setTimeout(() => tooltip.classList.add("show"), 10);
+      }
+
+      function hideTooltip() {
+        tooltip.classList.remove("show");
+        setTimeout(() => (tooltip.style.display = "none"), 300);
+      }
+
+      function setActiveNetwork(network) {
+        activeNetwork = network;
+        const rows = document.querySelectorAll("#dataTable tbody tr");
+        rows.forEach((row) => {
+          if (
+            activeNetwork &&
+            row
+              .querySelector("td:first-child")
+              .textContent.includes(activeNetwork.name)
+          ) {
+            row.classList.add("active");
+            row.scrollIntoView({ behavior: "smooth", block: "center" });
+          } else {
+            row.classList.remove("active");
+          }
+        });
+        draw();
+      }
+
+      // ====== Leyenda + Tabla ======
+      function renderLegend() {
+        const el = document.getElementById("legend");
+        el.innerHTML = "";
+        for (const d of DATA) {
+          const item = document.createElement("div");
+          item.className = "legend-item";
+          item.innerHTML = `
+                    <span class="chip" style="background:${d.color}"></span>
+                    <span><strong>${d.name}</strong> · ${d.alcance}</span>
+                `;
+          item.addEventListener("click", () => setActiveNetwork(d));
+          el.appendChild(item);
+        }
+      }
+
+      function renderTable() {
+        const tbody = document.querySelector("#dataTable tbody");
+        tbody.innerHTML = "";
+        for (const d of DATA) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+                    <td><strong>${d.name}</strong></td>
+                    <td>${d.alcance}</td>
+                    <td>${d.velocidad}</td>
+                    <td>${d.tecnologias}</td>
+                    <td>${d.ejemplos}</td>
+                `;
+          tr.addEventListener("click", () => setActiveNetwork(d));
+          tbody.appendChild(tr);
+        }
+      }
+
+      // ====== Exportar PNG ======
+      document.getElementById("exportPNG").addEventListener("click", () => {
+        const prevW = canvas.width,
+          prevH = canvas.height,
+          prevStyleW = canvas.style.width,
+          prevStyleH = canvas.style.height;
+        const scale = 2; 
+
+        canvas.style.width = W * scale + "px";
+        canvas.style.height = H * scale + "px";
+        canvas.width = Math.round(W * scale);
+        canvas.height = Math.round(H * scale);
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        CX = W / 2;
+        CY = H / 2 + 10; 
+
+        draw();
+
+        const url = canvas.toDataURL("image/png");
+        const link = document.createElement("a");
+        link.download = "infografia-tipos-de-redes.png";
+        link.href = url;
+        link.click();
+
+        // Restaurar
+        canvas.style.width = prevStyleW;
+        canvas.style.height = prevStyleH;
+        canvas.width = prevW;
+        canvas.height = prevH;
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        draw();
+      });
+
+      const themeToggle = document.getElementById("themeToggle");
+      const prefersDark =
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      if (
+        localStorage.getItem("theme") === "dark" ||
+        (!localStorage.getItem("theme") && prefersDark)
+      ) {
+        document.documentElement.classList.add("dark");
+      }
+
+      themeToggle.addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+        localStorage.setItem(
+          "theme",
+          document.documentElement.classList.contains("dark") ? "dark" : "light"
+        );
+
+        for (const d of DATA) {
+          if (d.key === "pan") d.color = getCSS("--pan");
+          if (d.key === "lan") d.color = getCSS("--lan");
+          if (d.key === "wlan") d.color = getCSS("--wlan");
+          if (d.key === "man") d.color = getCSS("--man");
+          if (d.key === "wan") d.color = getCSS("--wan");
+          if (d.key === "san") d.color = getCSS("--san");
+          if (d.key === "vpn") d.color = getCSS("--vpn");
+        }
+
+        draw();
+        renderLegend();
+      });
+
+      // ====== Info button ======
+      document.getElementById("infoBtn").addEventListener("click", () => {
+        alert(
+          "Infografía interactiva de tipos de redes informáticas\n\nHaz clic en los anillos o en la leyenda para destacar cada tipo de red. Usa el botón de tema para cambiar entre modo claro y oscuro."
+        );
+      });
+
+      // ====== Init ======
+      document.getElementById("today").textContent = todayStr();
+      renderLegend();
+      renderTable();
+      resize();
+
+      setTimeout(() => {
+        document.querySelectorAll(".card, header, footer").forEach((el) => {
+          el.classList.add("animated");
+        });
+      }, 100);
+    </script>
+  </body>
+</html>
