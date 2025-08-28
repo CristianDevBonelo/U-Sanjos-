@@ -4,7 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Infografía · Tipos de Redes Informáticas (Canvas)</title>
-    <link rel="icon" href="https://www.favicon.cc/favicon.ico" type="image/x-icon">
+    <link
+      rel="icon"
+      href="https://www.favicon.cc/favicon.ico"
+      type="image/x-icon"
+    />
 
     <link
       rel="stylesheet"
@@ -424,145 +428,145 @@
         animation: fadeIn 0.5s ease forwards;
       }
 
-      
       @media (max-width: 768px) {
         .wrap {
           padding: 0 16px;
           gap: 16px;
         }
-        
+
         header {
           flex-direction: column;
           align-items: flex-start;
           gap: 12px;
         }
-        
+
         .controls {
           width: 100%;
           justify-content: flex-start;
         }
-        
+
         .canvas-panel {
           padding: 16px 12px;
         }
-        
+
         .legend {
           grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
           gap: 8px;
         }
-        
+
         .legend-item {
           font-size: 12px;
           padding: 6px 8px;
         }
-        
+
         .note {
           font-size: 12px;
           padding: 12px 4px 4px;
         }
-        
+
         .table-wrap {
           padding: 12px;
           overflow-x: auto;
         }
-        
+
         table {
           min-width: 600px;
         }
-        
-        th, td {
+
+        th,
+        td {
           padding: 10px 12px;
           font-size: 13px;
         }
-        
+
         footer {
           flex-direction: column;
           text-align: center;
           gap: 16px;
           padding: 16px;
         }
-        
+
         .navbar {
           padding: 10px 16px;
           flex-direction: column;
           gap: 8px;
           text-align: center;
         }
-        
+
         .navbar-name {
           font-size: 12px;
         }
-        
+
         .btn {
           padding: 10px 16px;
           font-size: 13px;
         }
       }
-      
+
       @media (max-width: 480px) {
         .wrap {
           padding: 0 12px;
           gap: 12px;
         }
-        
+
         h1 {
           font-size: 24px;
         }
-        
+
         .subtitle {
           font-size: 14px;
         }
-        
+
         .legend {
           grid-template-columns: 1fr;
         }
-        
+
         .controls {
           flex-wrap: wrap;
         }
-        
+
         .btn {
           flex: 1;
           min-width: 120px;
           justify-content: center;
         }
-        
+
         .card {
           padding: 16px;
         }
-        
+
         .theme-toggle {
           width: 50px;
           height: 26px;
         }
-        
+
         .theme-toggle-handle {
           width: 20px;
           height: 20px;
         }
-        
+
         .social-links {
           justify-content: center;
           width: 100%;
         }
       }
-      
+
       @media (max-width: 768px) {
         #chart {
           max-width: 100%;
           height: auto !important;
         }
       }
-      
+
       @media (max-height: 500px) and (orientation: landscape) {
         .navbar {
           position: static;
         }
-        
+
         .wrap {
           margin: 12px auto;
         }
-        
+
         .canvas-panel {
           padding: 12px;
         }
@@ -583,13 +587,104 @@
       ::-webkit-scrollbar-thumb:hover {
         background: var(--text);
       }
+      /* From Uiverse.io by Ratinax */
+      .loader {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .pac-man {
+        width: 5em;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(farthest-side, #000 98%, #0000) 1.7em 0.61em/0.8em
+            0.8em no-repeat,
+          #ffcc00;
+        box-shadow: 0.2em -0.6em 1.2em 0em inset rgba(0, 0, 0, 0.7);
+        animation: l4 0.5s infinite steps(5) alternate;
+        z-index: 999;
+      }
+
+      .point {
+        margin-top: 2em;
+        position: absolute;
+        margin-left: 0.4em;
+        width: 1em;
+        height: 1em;
+        background-color: #000;
+        border-radius: 50%;
+      }
+
+      .p1 {
+        margin-left: 8em;
+        animation: moove-p1 2s linear infinite;
+      }
+
+      .p2 {
+        margin-left: 15em;
+        animation: moove-p2 2s linear infinite;
+      }
+
+      @keyframes moove-p1 {
+        0% {
+          margin-left: 8em;
+        }
+
+        100% {
+          margin-left: 0em;
+        }
+      }
+
+      @keyframes moove-p2 {
+        0% {
+          margin-left: 16em;
+        }
+
+        100% {
+          margin-left: 8em;
+        }
+      }
+
+      @keyframes l4 {
+        0% {
+          clip-path: polygon(
+            50% 50%,
+            100% 0,
+            100% 0,
+            0 0,
+            0 100%,
+            100% 100%,
+            100% 100%
+          );
+        }
+
+        100% {
+          clip-path: polygon(
+            50% 50%,
+            100% 65%,
+            100% 0,
+            0 0,
+            0 100%,
+            100% 100%,
+            100% 35%
+          );
+        }
+      }
+      
     </style>
   </head>
   <body>
     <nav class="navbar">
-      <div class="navbar-name"><a class="navbar-name" href="https://cristiandevbonelo.github.io/porfoliocristian/">Cristian Jesus Bonelo Rios</a></div>
+      <div class="navbar-name">
+        <a
+          class="navbar-name"
+          href="https://cristiandevbonelo.github.io/porfoliocristian/"
+          >Cristian Jesus Bonelo Rios</a
+        >
+      </div>
       <div class="navbar-clock" id="realTimeClock"></div>
     </nav>
+   
 
     <div class="wrap" id="app">
       <header>
@@ -642,11 +737,24 @@
         </div>
       </section>
 
+      <div class="loader">
+        <div class="pac-man"></div>
+        <div class="point p1"></div>
+        <div class="point p2"></div>
+      </div>
+
       <footer class="neomorph">
-        <div>Administración de Redes, Trabajo realizado para U San José @CristianDevBonelo </div>
+        <div>
+          Administración de Redes, Trabajo realizado para U San José
+          @CristianDevBonelo
+        </div>
         <div class="social-links">
-          <a href="https://github.com/CristianDevBonelo"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/cristiandevbonelo/"><i class="fab fa-linkedin"></i></a>
+          <a href="https://github.com/CristianDevBonelo"
+            ><i class="fab fa-github"></i
+          ></a>
+          <a href="https://www.linkedin.com/in/cristiandevbonelo/"
+            ><i class="fab fa-linkedin"></i
+          ></a>
         </div>
         <div id="today"></div>
       </footer>
@@ -795,12 +903,12 @@
         H = 0,
         CX = 0,
         CY = 0;
-      const BAND = 15; 
+      const BAND = 15;
 
       function resize() {
         const parent = canvas.parentElement;
-        const pad = 16 * 2; 
-        
+        const pad = 16 * 2;
+
         if (window.innerWidth <= 768) {
           W = Math.min(parent.clientWidth - 8, 600);
           H = Math.min(320, Math.max(260, Math.round(W * 0.65)));
@@ -808,7 +916,7 @@
           W = Math.min(parent.clientWidth - 8, 720);
           H = Math.min(420, Math.max(320, Math.round(W * 0.6)));
         }
-        
+
         canvas.style.width = W + "px";
         canvas.style.height = H + "px";
         canvas.width = Math.round(W * DPR);
@@ -850,7 +958,7 @@
 
         let ringIndex = 0;
         for (const d of DATA) {
-          if (d.overlay) continue; 
+          if (d.overlay) continue;
           const r = d.radius;
 
           ctx.save();
@@ -875,10 +983,10 @@
           ctx.stroke();
           ctx.restore();
 
-          const angle = Math.PI * 1.25 - ringIndex * 0.15; 
+          const angle = Math.PI * 1.25 - ringIndex * 0.15;
           const tx = CX + Math.cos(angle) * (r + BAND / 2 + 14);
           const ty = CY + Math.sin(angle) * (r + BAND / 2 + 14);
-          
+
           if (window.innerWidth <= 480) {
             drawLabel(tx, ty, d.name, d.color, true);
           } else {
@@ -900,15 +1008,9 @@
           ctx.arc(CX, CY, maxR, 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
-          
+
           if (window.innerWidth <= 480) {
-            drawLabel(
-              CX + maxR + 10,
-              CY - 8,
-              "VPN",
-              vpn.color,
-              true
-            );
+            drawLabel(CX + maxR + 10, CY - 8, "VPN", vpn.color, true);
           } else {
             drawLabel(
               CX + maxR + 16,
@@ -922,7 +1024,7 @@
 
         ctx.save();
         ctx.beginPath();
-        ctx.arc(CX, CY, 32, 0, Math.PI * 2); 
+        ctx.arc(CX, CY, 32, 0, Math.PI * 2);
         const centerGrad = ctx.createRadialGradient(CX, CY, 0, CX, CY, 32);
         centerGrad.addColorStop(0, "rgba(255, 255, 255, 0.6)");
         centerGrad.addColorStop(1, "rgba(200, 210, 230, 0.4)");
@@ -947,13 +1049,13 @@
         ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
         ctx.fill();
         ctx.fillStyle = getCSS("--text");
-        
+
         if (isMobile) {
           ctx.font = '600 12px "Segoe UI", system-ui, sans-serif';
         } else {
           ctx.font = '600 14px "Segoe UI", system-ui, sans-serif';
         }
-        
+
         ctx.textBaseline = "middle";
         ctx.fillText(text, x + 12, y);
         ctx.restore();
@@ -967,7 +1069,7 @@
 
         for (let i = 0; i < 6; i++) {
           const a = (i * Math.PI) / 3;
-          const r = 22; 
+          const r = 22;
           const px = x + Math.cos(a) * r;
           const py = y + Math.sin(a) * r;
           ctx.beginPath();
@@ -989,7 +1091,7 @@
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(x - 2, y - 2, 2, 0, Math.PI * 2); 
+        ctx.arc(x - 2, y - 2, 2, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
         ctx.fill();
         ctx.restore();
@@ -1076,23 +1178,23 @@
 
       function showTooltip(e, data) {
         tooltip.style.display = "block";
-        
+
         const tooltipWidth = 260;
         const tooltipHeight = 200;
         let left = e.clientX;
         let top = e.clientY;
-        
+
         if (left + tooltipWidth > window.innerWidth) {
           left = window.innerWidth - tooltipWidth - 10;
         }
-        
+
         if (top - tooltipHeight < 0) {
           top = tooltipHeight + 10;
         }
-        
+
         tooltip.style.left = left + "px";
         tooltip.style.top = top + "px";
-        
+
         tooltip.innerHTML = `
                 <h3 style="color:${data.color}"><i class="${
           data.icon || "fa-network-wired"
@@ -1173,7 +1275,7 @@
           prevH = canvas.height,
           prevStyleW = canvas.style.width,
           prevStyleH = canvas.style.height;
-        const scale = 2; 
+        const scale = 2;
 
         canvas.style.width = W * scale + "px";
         canvas.style.height = H * scale + "px";
@@ -1181,7 +1283,7 @@
         canvas.height = Math.round(H * scale);
         ctx.setTransform(scale, 0, 0, scale, 0, 0);
         CX = W / 2;
-        CY = H / 2 + 10; 
+        CY = H / 2 + 10;
 
         draw();
 
